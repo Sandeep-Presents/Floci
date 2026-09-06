@@ -732,6 +732,7 @@ public interface EmulatorConfig {
         Inspector2ServiceConfig inspector2();
         DetectiveServiceConfig detective();
         ServiceQuotasServiceConfig servicequotas();
+        VerifiedPermissionsServiceConfig verifiedpermissions();
         RamServiceConfig ram();
         ControlCatalogServiceConfig controlcatalog();
         ControlTowerServiceConfig controltower();
@@ -899,6 +900,11 @@ public interface EmulatorConfig {
     }
 
     interface ServiceQuotasServiceConfig {
+        @WithDefault("true")
+        boolean enabled();
+    }
+
+    interface VerifiedPermissionsServiceConfig {
         @WithDefault("true")
         boolean enabled();
     }
