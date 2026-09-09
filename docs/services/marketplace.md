@@ -47,6 +47,7 @@ Floci emulates AWS Marketplace APIs under the shared `aws-marketplace` SigV4 sig
 | `SendAgreementCancellationRequest` | Sends an agreement cancellation request |
 | `SendAgreementPaymentRequest` | Sends an agreement payment request |
 | `UpdatePurchaseOrders` | Updates purchase orders for an agreement |
+| `GetBuyerDashboard` | - |
 <!-- floci:actions:end -->
 
 ## Marketplace Catalog
@@ -61,6 +62,15 @@ Agreement request acceptance persists the resulting agreement and exposes it thr
 
 - Accepted agreements use a local 365-day duration instead of deriving the end time from requested terms.
 - `PartyType` is validated for AWS-compatible values but does not otherwise change which locally stored agreements match.
+
+## Marketplace Reporting
+
+Marketplace Reporting validates buyer dashboard requests and returns account-scoped local embed URLs for supported dashboard identifiers.
+
+### Known deviations
+
+- AWS limits `GetBuyerDashboard` to an AWS Organizations management account or a delegated administrator registered for procurement insights. Floci does not currently enforce that Organizations-role prerequisite.
+
 
 ## Configuration
 
