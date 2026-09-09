@@ -292,6 +292,11 @@
             <groupId>software.amazon.awssdk</groupId>
             <artifactId>marketplaceagreement</artifactId>
         </dependency>
+        <!-- AWS Marketplace Discovery client -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>marketplacediscovery</artifactId>
+        </dependency>
         <!-- IAM Access Analyzer client -->
         <dependency>
             <groupId>software.amazon.awssdk</groupId>
