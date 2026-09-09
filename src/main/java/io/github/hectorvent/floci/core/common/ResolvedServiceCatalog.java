@@ -50,6 +50,7 @@ import io.github.hectorvent.floci.services.s3vectors.S3VectorsController;
 import io.github.hectorvent.floci.services.s3tables.S3TablesController;
 import io.github.hectorvent.floci.services.efs.EfsController;
 import io.github.hectorvent.floci.services.marketplace.MarketplaceCatalogController;
+import io.github.hectorvent.floci.services.marketplace.MarketplaceDeploymentController;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
@@ -646,7 +647,7 @@ public class ResolvedServiceCatalog {
                         "marketplace", config.storage().mode(), 5000L, null, ServiceProtocol.REST_JSON,
                         protocols(ServiceProtocol.REST_JSON, ServiceProtocol.JSON),
                         Set.of("AWSMPCommerceService_v20200301."), Set.of("aws-marketplace"), Set.of(),
-                        Set.of(MarketplaceCatalogController.class))
+                        Set.of(MarketplaceCatalogController.class, MarketplaceDeploymentController.class))
         ));
     }
 
