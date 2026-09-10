@@ -36,6 +36,7 @@
 | `DisableEnhancedMonitoring` | - |
 | `UpdateStreamMode` | - |
 | `UpdateMaxRecordSize` | - |
+| `UpdateShardCount` | - |
 <!-- floci:actions:end -->
 
 ## Local Inspection Endpoints
