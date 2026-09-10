@@ -47,6 +47,15 @@ Floci emulates AWS Marketplace APIs under the shared `aws-marketplace` SigV4 sig
 | `SendAgreementCancellationRequest` | Sends an agreement cancellation request |
 | `SendAgreementPaymentRequest` | Sends an agreement payment request |
 | `UpdatePurchaseOrders` | Updates purchase orders for an agreement |
+| `GetListing` | - |
+| `GetOffer` | - |
+| `GetOfferSet` | - |
+| `GetOfferTerms` | - |
+| `GetProduct` | - |
+| `ListFulfillmentOptions` | - |
+| `ListPurchaseOptions` | - |
+| `SearchFacets` | - |
+| `SearchListings` | - |
 <!-- floci:actions:end -->
 
 ## Marketplace Catalog
@@ -61,6 +70,11 @@ Agreement request acceptance persists the resulting agreement and exposes it thr
 
 - Accepted agreements use a local 365-day duration instead of deriving the end time from requested terms.
 - `PartyType` is validated for AWS-compatible values but does not otherwise change which locally stored agreements match.
+
+## Marketplace Discovery
+
+Marketplace Discovery reads the shared Marketplace Catalog entity backend and exposes listing, offer, purchase-option, facet, filtering, sorting, and pagination behavior across the supported Discovery regions.
+
 
 ## Configuration
 
