@@ -67,6 +67,34 @@ public class CfnDynamicReferences {
         return sb.toString();
     }
 
+    /**
+     * Resolves dynamic references in a general (non-RDS-master-credential) template value, the
+     * same way {@link #resolveDynamicReferences} does, except a {@code ssm-secure} reference is
+     * left verbatim instead of rejected. {@code ssm-secure} is valid only for
+     * {@code MasterUsername}/{@code MasterUserPassword}, but this general stage runs on every
+     * property before the RDS provisioner gets its own turn at those two with
+     * {@code allowSsmSecure=true}; rejecting it here would reject a value RDS is about to accept.
+     */
+    public String resolveGeneralPropertyDynamicReferences(String value, String region) {
+        if (value == null || !value.contains("{{resolve:")) {
+            return value;
+        }
+        Matcher m = DYNAMIC_REF.matcher(value);
+        StringBuilder sb = new StringBuilder();
+        int previousEnd = 0;
+        while (m.find()) {
+            rejectUnclosedDynamicReference(value.substring(previousEnd, m.start()));
+            String replacement = "ssm-secure".equals(m.group(1))
+                    ? m.group(0)
+                    : resolveDynamicRef(m.group(1), m.group(2), region, false);
+            m.appendReplacement(sb, Matcher.quoteReplacement(replacement));
+            previousEnd = m.end();
+        }
+        rejectUnclosedDynamicReference(value.substring(previousEnd));
+        m.appendTail(sb);
+        return sb.toString();
+    }
+
     private String resolveDynamicRef(String service, String body, String region, boolean allowSsmSecure) {
         if ("secretsmanager".equals(service)) {
             // body = <secret-id-or-arn>:SecretString:<json-key>:<version-stage>:<version-id>. The
